@@ -229,13 +229,18 @@ private fun TopBar(state: StitchUiState.Ready, actions: StitchActions, stacked: 
                 overflow = TextOverflow.Ellipsis,
             )
             if (!state.board.isFree) ThreadProgress(state.board.progress, Modifier.widthIn(max = 320.dp))
-            if (stacked || state.board.isFree) status()
+            if (stacked != state.board.isFree) status()
         }
         if (!stacked && !state.board.isFree) status()
         if (!stacked) ownDesignActions()
     }
     // Beside the cloth there is no width for a name and two buttons in one row.
-    if (stacked) Row(Modifier.fillMaxWidth(), Arrangement.End) { ownDesignActions() }
+    if (stacked && state.board.isFree) {
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { status() }
+            ownDesignActions()
+        }
+    }
 }
 
 @Composable

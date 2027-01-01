@@ -66,7 +66,7 @@
     <string name="chart_grid_hidden">The second page is the grid, with a symbol for every thread. You get it with the PDF.</string>
     <string name="unlock">Unlock every PDF</string>
     <string name="unlock_title">Every design, on real fabric</string>
-    <string name="unlock_text">• PDF charts for all %1$d patterns\n• And for everything you design yourself\n• Pay once, no subscription</string>
+    <string name="unlock_text">• PDF charts for all %1$d patterns and your own designs\n• Pay once, no subscription</string>
     <string name="unlock_soon">You can buy this once Hoopsie is in the store.</string>
     <string name="unlock_soon_button">Coming soon</string>
     <string name="unlock_test">This is a test build. Nothing is charged.</string>

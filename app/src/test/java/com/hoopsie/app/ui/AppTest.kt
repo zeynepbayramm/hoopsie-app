@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
@@ -14,7 +15,9 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -140,7 +143,11 @@ class AppTest {
         shoot("phone-15-locked")
         compose.onNodeWithText("Unlock every PDF").performClick()
         compose.onNodeWithText("Nothing is charged.", substring = true).assertIsDisplayed()
-        shoot("phone-16-unlock")
+        turn(LANDSCAPE)
+        compose.onNodeWithText("Nothing is charged.", substring = true).assertIsDisplayed()
+        val picture = compose.onNode(isDialog()).captureToImage().asAndroidBitmap()
+        File("build/screenshots/landscape-4-unlock.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        turn(PHONE)
         compose.onNodeWithText("Unlock for testing").performClick()
         waitForText("Save PDF")
         compose.onAllNodesWithText("Every design, on real fabric").assertCountEquals(0)
@@ -284,6 +291,9 @@ class AppTest {
         waitForCanvas()
         assertToolsFit()
         shoot("landscape-3-blank")
+        turn(SMALL_LANDSCAPE)
+        waitForCanvas()
+        assertToolsFit()
         turn(PHONE, fontScale = 1.5f)
         waitForCanvas()
         assertToolsFit()
@@ -402,6 +412,8 @@ class AppTest {
     private companion object {
         const val PHONE = "w411dp-h891dp-xhdpi"
         const val LANDSCAPE = "w891dp-h411dp-land-xhdpi"
+        // What is left of a phone between the status bar and the navigation bar.
+        const val SMALL_LANDSCAPE = "w891dp-h355dp-land-xhdpi"
         const val TABLET = "w1194dp-h834dp-land-hdpi"
     }
 }
