@@ -48,6 +48,8 @@
     <string name="filter_all">Tümü</string>
     <string name="filter_saved">Kaydettiklerim</string>
     <string name="no_saved">Henüz kaydettiğin desen yok. Beğendiklerinin kalbine dokun.</string>
+    <string name="patterns_sub">Ekranda işle ya da PDF şablonu için sayfaya dokun.</string>
+    <string name="chart_for">%1$s kumaş şablonu</string>
     <string name="save_pattern">%1$s desenini kaydet</string>
     <string name="locked">Kapalı</string>
     <string name="journal_title">İşleme günlüğüm</string>
@@ -57,6 +59,17 @@
     <string name="real_fabric">Kumaşa işle</string>
     <string name="chart_title">Gerçek kumaş için şablon</string>
     <string name="chart_sub">Yazdır, kumaşını al, evde aynısını işle.</string>
+    <string name="chart_free">İlk PDF ücretsiz. Kaydedince ya da paylaşınca hakkını bu desen için kullanırsın.</string>
+    <string name="chart_yours">Bu şablon senin. İstediğin kadar kaydet ya da paylaş.</string>
+    <string name="chart_used">Ücretsiz PDF hakkını kullandın. Bütün desenlerin ve kendi tasarımlarının şablonlarını açabilirsin.</string>
+    <string name="chart_grid_hidden">İkinci sayfada her ipliğin sembolüyle kareler var. PDF ile birlikte gelir.</string>
+    <string name="unlock">Bütün PDF\'leri aç</string>
+    <string name="unlock_title">Her desen, gerçek kumaşta</string>
+    <string name="unlock_text">• %1$d desenin hepsi için PDF şablon\n• Kendi tasarımların için de\n• Tek seferlik ödeme, abonelik yok</string>
+    <string name="unlock_soon">Hoopsie mağazaya çıkınca satın alabilirsin.</string>
+    <string name="unlock_soon_button">Yakında</string>
+    <string name="unlock_test">Bu bir deneme sürümü. Ücret alınmaz.</string>
+    <string name="unlock_test_button">Denemek için aç</string>
     <string name="save_pdf">PDF kaydet</string>
     <string name="share">Paylaş</string>
     <string name="pdf_saved">PDF kaydedildi.</string>

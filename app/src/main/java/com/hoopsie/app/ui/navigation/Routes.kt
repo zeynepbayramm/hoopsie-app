@@ -17,9 +17,9 @@ data object PatternsRoute
 @Serializable
 data object JournalRoute
 
-/** The chart of a finished project, for real fabric. */
+/** The chart for real fabric: of a saved project when [projectId] is set, otherwise of a pattern. */
 @Serializable
-data class ChartRoute(val projectId: Long)
+data class ChartRoute(val projectId: Long = 0, val patternId: String = BLANK_PATTERN_ID)
 
 /** Opens a saved project when [projectId] is set, otherwise starts a new one. [daily] is an ISO date or empty. */
 @Serializable

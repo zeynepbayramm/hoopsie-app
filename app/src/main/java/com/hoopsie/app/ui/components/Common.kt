@@ -2,11 +2,14 @@ package com.hoopsie.app.ui.components
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
@@ -116,11 +119,17 @@ fun ConfirmDialog(
     dismiss: String = stringResource(R.string.cancel),
     onDismissButton: () -> Unit = onDismiss,
     confirmEnabled: Boolean = true,
+    extra: @Composable () -> Unit = {},
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary) },
-        text = { Text(text) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(text)
+                extra()
+            }
+        },
         confirmButton = { Button(onClick = onConfirm, enabled = confirmEnabled) { Text(confirm) } },
         dismissButton = { TextButton(onClick = onDismissButton) { Text(dismiss) } },
     )

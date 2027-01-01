@@ -30,10 +30,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -83,10 +85,11 @@ class StitchActions(
     val onRewardSeen: () -> Unit = {},
     val onBack: () -> Unit = {},
     val onJournal: () -> Unit = {},
+    val onChart: () -> Unit = {},
 )
 
 @Composable
-fun StitchScreen(onBack: () -> Unit, onJournal: () -> Unit, viewModel: StitchViewModel = hiltViewModel()) {
+fun StitchScreen(onBack: () -> Unit, onJournal: () -> Unit, onChart: (Long) -> Unit, viewModel: StitchViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val actions = remember(viewModel) {
         StitchActions(
@@ -103,6 +106,7 @@ fun StitchScreen(onBack: () -> Unit, onJournal: () -> Unit, viewModel: StitchVie
             onRewardSeen = viewModel::onRewardSeen,
             onBack = onBack,
             onJournal = onJournal,
+            onChart = { viewModel.onChart(onChart) },
         )
     }
     when (val current = state) {
@@ -126,6 +130,10 @@ fun StitchContent(state: StitchUiState.Ready, actions: StitchActions) {
         if (!state.isFinished) {
             if (state.board.mode != StitchMode.OopsHunt) ThreadBox(state, actions.onThread, rows = if (beside) 2 else 1)
             ToolBar(state, actions, onClear = { confirmClear = true }, onFit = viewport::fit)
+        } else {
+            Button(onClick = actions.onChart, modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
+                Text(stringResource(R.string.real_fabric))
+            }
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
@@ -171,6 +179,14 @@ fun StitchContent(state: StitchUiState.Ready, actions: StitchActions) {
             },
             dismiss = stringResource(R.string.stay),
             onDismiss = actions.onRewardSeen,
+            extra = {
+                OutlinedButton(
+                    onClick = {
+                        actions.onRewardSeen()
+                        actions.onChart()
+                    },
+                ) { Text(stringResource(R.string.real_fabric)) }
+            },
         )
     }
 }
@@ -190,6 +206,14 @@ private fun TopBar(state: StitchUiState.Ready, actions: StitchActions, stacked: 
             style = MaterialTheme.typography.bodySmall,
         )
     }
+    val ownDesignActions: @Composable () -> Unit = {
+        if (state.board.isFree && !state.isFinished) {
+            IconButton(onClick = actions.onChart, enabled = state.board.ownStitches > 0) {
+                Icon(HoopsieIcons.Chart, contentDescription = stringResource(R.string.real_fabric))
+            }
+            TextButton(onClick = actions.onFinish, enabled = state.board.ownStitches > 0) { Text(stringResource(R.string.finish)) }
+        }
+    }
     Row(
         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -205,13 +229,13 @@ private fun TopBar(state: StitchUiState.Ready, actions: StitchActions, stacked: 
                 overflow = TextOverflow.Ellipsis,
             )
             if (!state.board.isFree) ThreadProgress(state.board.progress, Modifier.widthIn(max = 320.dp))
-            if (stacked) status()
+            if (stacked || state.board.isFree) status()
         }
-        if (!stacked) status()
-        if (state.board.isFree && !state.isFinished) {
-            TextButton(onClick = actions.onFinish, enabled = state.board.ownStitches > 0) { Text(stringResource(R.string.finish)) }
-        }
+        if (!stacked && !state.board.isFree) status()
+        if (!stacked) ownDesignActions()
     }
+    // Beside the cloth there is no width for a name and two buttons in one row.
+    if (stacked) Row(Modifier.fillMaxWidth(), Arrangement.End) { ownDesignActions() }
 }
 
 @Composable

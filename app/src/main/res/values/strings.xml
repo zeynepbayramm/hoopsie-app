@@ -49,6 +49,8 @@
     <string name="filter_all">All</string>
     <string name="filter_saved">Saved</string>
     <string name="no_saved">No saved patterns yet. Tap the heart on the ones you love.</string>
+    <string name="patterns_sub">Stitch on screen, or tap the page for a PDF chart.</string>
+    <string name="chart_for">Fabric chart of %1$s</string>
     <string name="save_pattern">Save %1$s</string>
     <string name="locked">Locked</string>
     <string name="journal_title">My stitch journal</string>
@@ -58,6 +60,17 @@
     <string name="real_fabric">Stitch it for real</string>
     <string name="chart_title">Your chart for real fabric</string>
     <string name="chart_sub">Print it, grab some fabric, and stitch the same design at home.</string>
+    <string name="chart_free">Your first PDF is free. Saving or sharing it uses it for this design.</string>
+    <string name="chart_yours">This chart is yours. Save or share it as often as you like.</string>
+    <string name="chart_used">You have used your free PDF. Unlock the charts of every pattern and of your own designs.</string>
+    <string name="chart_grid_hidden">The second page is the grid, with a symbol for every thread. You get it with the PDF.</string>
+    <string name="unlock">Unlock every PDF</string>
+    <string name="unlock_title">Every design, on real fabric</string>
+    <string name="unlock_text">• PDF charts for all %1$d patterns\n• And for everything you design yourself\n• Pay once, no subscription</string>
+    <string name="unlock_soon">You can buy this once Hoopsie is in the store.</string>
+    <string name="unlock_soon_button">Coming soon</string>
+    <string name="unlock_test">This is a test build. Nothing is charged.</string>
+    <string name="unlock_test_button">Unlock for testing</string>
     <string name="save_pdf">Save PDF</string>
     <string name="share">Share</string>
     <string name="pdf_saved">Your PDF is saved.</string>

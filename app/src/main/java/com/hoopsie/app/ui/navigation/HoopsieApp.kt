@@ -78,6 +78,7 @@ fun HoopsieApp(navController: NavHostController = rememberNavController()) {
 @Composable
 private fun HoopsieNavHost(navController: NavHostController, modifier: Modifier) {
     val openStitch: (StitchRoute) -> Unit = { navController.navigate(it) { launchSingleTop = true } }
+    val openChart: (ChartRoute) -> Unit = { navController.navigate(it) { launchSingleTop = true } }
     NavHost(navController, startDestination = HomeRoute, modifier = modifier) {
         composable<HomeRoute> {
             HomeScreen(
@@ -87,11 +88,11 @@ private fun HoopsieNavHost(navController: NavHostController, modifier: Modifier)
             )
         }
         composable<JourneyRoute> { JourneyScreen(onStitch = openStitch) }
-        composable<PatternsRoute> { PatternsScreen(onStitch = openStitch) }
+        composable<PatternsRoute> { PatternsScreen(onStitch = openStitch, onChart = { openChart(ChartRoute(patternId = it)) }) }
         composable<JournalRoute> {
             JournalScreen(
                 onOpen = { openStitch(StitchRoute(projectId = it)) },
-                onChart = { navController.navigate(ChartRoute(it)) { launchSingleTop = true } },
+                onChart = { openChart(ChartRoute(projectId = it)) },
             )
         }
         composable<ChartRoute> { ChartScreen(onBack = { navController.popBackStack() }) }
@@ -102,6 +103,7 @@ private fun HoopsieNavHost(navController: NavHostController, modifier: Modifier)
                     navController.popBackStack()
                     navController.openTab(Tab.Journal)
                 },
+                onChart = { openChart(ChartRoute(projectId = it)) },
             )
         }
     }

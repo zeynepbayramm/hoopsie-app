@@ -149,6 +149,14 @@ class StitchViewModel @Inject constructor(
         if (state.board.isFree && state.board.placed.isNotEmpty()) finish()
     }
 
+    /** Hands over the saved project, after the last stitch is in the database. */
+    fun onChart(open: (Long) -> Unit) {
+        viewModelScope.launch {
+            val id = saving.withLock { project.id }
+            if (id != 0L) open(id)
+        }
+    }
+
     fun onRewardSeen() = updateReady { it.copy(reward = null) }
 
     private fun finish() {

@@ -1,8 +1,10 @@
 package com.hoopsie.app.ui
 
+import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -17,6 +19,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -98,7 +101,7 @@ class AppTest {
         compose.onNodeWithText("Stitch it for real").performScrollTo().performClick()
         waitForText("Your chart for real fabric")
         compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Page 1 of the chart").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Save PDF").assertIsEnabled()
+        compose.onNodeWithText("Your first PDF is free.", substring = true).assertIsDisplayed()
         shoot("phone-13-chart")
         // FileProvider only understands paths with a slash, so this step cannot run on a Windows computer.
         if (File.separatorChar == '/') {
@@ -108,6 +111,41 @@ class AppTest {
         }
         compose.onAllNodesWithContentDescription("Back").onFirst().performClick()
         waitForText("My stitch journal")
+    }
+
+    @Test
+    @Config(qualifiers = PHONE)
+    fun `the chart of a pattern, and unlocking after the free one`() {
+        openTab("Patterns")
+        waitForText("Little star")
+        compose.onNodeWithContentDescription("Fabric chart of Heart").performClick()
+        waitForText("Save PDF")
+        compose.onNodeWithText("Save PDF").performClick()
+        compose.waitForIdle()
+        val picker = shadowOf(compose.activity).nextStartedActivity
+        assertEquals("heart-chart.pdf", picker.getStringExtra(Intent.EXTRA_TITLE))
+        val file = File(compose.activity.cacheDir, "heart.pdf")
+        shadowOf(compose.activity).receiveResult(picker, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file)))
+        waitForText("Your PDF is saved.")
+        compose.onNodeWithText("This chart is yours.", substring = true).assertIsDisplayed()
+        assertTrue(file.exists())
+        compose.onAllNodesWithContentDescription("Back").onFirst().performClick()
+
+        waitForText("Little star")
+        shoot("phone-14-board")
+        compose.onNodeWithContentDescription("Fabric chart of Little star").performClick()
+        waitForText("Unlock every PDF")
+        compose.onAllNodesWithText("Save PDF").assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("Page 2 of the chart").assertCountEquals(0)
+        shoot("phone-15-locked")
+        compose.onNodeWithText("Unlock every PDF").performClick()
+        compose.onNodeWithText("Nothing is charged.", substring = true).assertIsDisplayed()
+        shoot("phone-16-unlock")
+        compose.onNodeWithText("Unlock for testing").performClick()
+        waitForText("Save PDF")
+        compose.onAllNodesWithText("Every design, on real fabric").assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("Back").onFirst().performClick()
+        waitForText("Little star")
     }
 
     @Test

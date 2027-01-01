@@ -26,6 +26,7 @@ object HoopsieIcons {
     val Unpick by lazy { icon("unpick", "M5 5L19 19M19 5L14.500 9.500M9.500 14.500L5 19") }
     val Cloth by lazy { icon("cloth", "M4 4H20V20H4ZM4 9.300H20M4 14.600H20M9.300 4V20M14.600 4V20") }
     val Fit by lazy { icon("fit", "M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15") }
+    val Chart by lazy { icon("chart", "M6 3H14L19 8V21H6ZM14 3V8H19M9.500 12L15.500 18M15.500 12L9.500 18") }
     val Check by lazy { icon("check", "M5 12.500L10 17.500L19 7") }
 
     private const val HEART = "M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 6.500A4.500 4.500 0 0 1 21 8.500C21 11.500 19 15 12 20Z"

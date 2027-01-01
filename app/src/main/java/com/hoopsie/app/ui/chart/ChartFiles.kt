@@ -9,6 +9,9 @@ import com.hoopsie.app.di.IoDispatcher
 import com.hoopsie.app.domain.model.FabricChart
 import com.hoopsie.app.domain.model.Pattern
 import com.hoopsie.app.domain.model.Project
+import com.hoopsie.app.domain.model.Stitch
+import com.hoopsie.app.domain.model.StitchMode
+import com.hoopsie.app.domain.model.StitchTask
 import com.hoopsie.app.ui.components.projectBitmap
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -19,7 +22,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
-/** Makes the chart of a finished project, and writes it where the player wants it. */
+/** Makes the chart of a project or a whole pattern, and writes it where the player wants it. */
 class ChartFiles @Inject constructor(
     @param:ApplicationContext private val context: Context,
     @param:IoDispatcher private val io: CoroutineDispatcher,
@@ -29,6 +32,11 @@ class ChartFiles @Inject constructor(
         FabricChart.of(project.stitches, pattern.width)?.let { chart ->
             ChartSheets(context, title(pattern), chart, projectBitmap(project, pattern, PICTURE).asAndroidBitmap())
         }
+    }
+
+    suspend fun sheets(pattern: Pattern): ChartSheets? {
+        val stitches = pattern.stitchCells.mapNotNull { cell -> pattern.cells[cell]?.let { Stitch(cell, it) } }
+        return sheets(Project(task = StitchTask(pattern.id, StitchMode.Classic), stitches = stitches, cloth = pattern.cloth, updatedAt = 0), pattern)
     }
 
     suspend fun save(sheets: ChartSheets, to: Uri): Boolean = withContext(io) {

@@ -19,6 +19,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -51,15 +52,16 @@ import com.hoopsie.app.ui.components.wordWidth
 import com.hoopsie.app.ui.navigation.StitchRoute
 
 @Composable
-fun PatternsScreen(onStitch: (StitchRoute) -> Unit, viewModel: PatternsViewModel = hiltViewModel()) {
+fun PatternsScreen(onStitch: (StitchRoute) -> Unit, onChart: (String) -> Unit, viewModel: PatternsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    PatternsContent(state, onStitch, viewModel::buy, viewModel::onFilter, viewModel::onFavourite)
+    PatternsContent(state, onStitch, onChart, viewModel::buy, viewModel::onFilter, viewModel::onFavourite)
 }
 
 @Composable
 fun PatternsContent(
     state: PatternsUiState,
     onStitch: (StitchRoute) -> Unit,
+    onChart: (String) -> Unit,
     onBuy: (PatternItem) -> Unit,
     onFilter: (PatternFilter) -> Unit,
     onFavourite: (String) -> Unit,
@@ -71,7 +73,11 @@ fun PatternsContent(
     val smallestCard = with(LocalDensity.current) { wordWidth(11, 14.sp) } + 24.dp
 
     Column(Modifier.fillMaxSize()) {
-        SectionTitle(stringResource(R.string.tab_patterns), Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))
+        SectionTitle(
+            stringResource(R.string.tab_patterns),
+            Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+            subtitle = stringResource(R.string.patterns_sub),
+        )
         Filters(state, onFilter)
         if (state.patterns.isEmpty() && !state.loading) {
             Text(stringResource(R.string.no_saved), Modifier.padding(16.dp))
@@ -92,6 +98,7 @@ fun PatternsContent(
                             else -> onStitch(StitchRoute.of(item.task))
                         }
                     },
+                    onChart = { onChart(item.pattern.id) },
                     onFavourite = { onFavourite(item.pattern.id) },
                 )
             }
@@ -127,7 +134,7 @@ private fun Filters(state: PatternsUiState, onFilter: (PatternFilter) -> Unit) {
 
 /** Cards follow the shape of the pattern, which gives the board its uneven, pinned look. */
 @Composable
-private fun PatternCard(item: PatternItem, onClick: () -> Unit, onFavourite: () -> Unit) {
+private fun PatternCard(item: PatternItem, onClick: () -> Unit, onChart: () -> Unit, onFavourite: () -> Unit) {
     val pattern = item.pattern
     val name = taskName(pattern, item.task.mode)
     Card(onClick = onClick, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
@@ -136,7 +143,14 @@ private fun PatternCard(item: PatternItem, onClick: () -> Unit, onFavourite: () 
             val ratio = if (item.isSecret) 1f else (pattern.width.toFloat() / pattern.height).coerceIn(0.7f, 1.4f)
             val picture = Modifier.fillMaxWidth().aspectRatio(ratio).alpha(if (item.isOpen) 1f else 0.45f)
             if (item.isSecret) SecretImage(pattern.cloth, picture) else PatternImage(pattern, picture)
-            val badge = Modifier.align(Alignment.TopEnd).padding(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface)
+            val round = Modifier.padding(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface)
+            val badge = Modifier.align(Alignment.TopEnd).then(round)
+            // The chart of a secret pattern would tell the secret.
+            if (!item.isSecret) {
+                IconButton(onClick = onChart, modifier = Modifier.align(Alignment.TopStart).then(round)) {
+                    Icon(HoopsieIcons.Chart, contentDescription = stringResource(R.string.chart_for, name), tint = MaterialTheme.colorScheme.primary)
+                }
+            }
             if (item.isOpen) {
                 IconToggleButton(checked = item.isFavourite, onCheckedChange = { onFavourite() }, modifier = badge) {
                     Icon(
