@@ -64,12 +64,12 @@
     <string name="chart_used">Ücretsiz PDF hakkını kullandın. Bütün desenlerin ve kendi tasarımlarının şablonlarını açabilirsin.</string>
     <string name="chart_grid_hidden">İkinci sayfada her ipliğin sembolüyle kareler var. PDF ile birlikte gelir.</string>
     <string name="unlock">Bütün PDF\'leri aç</string>
-    <string name="unlock_title">Her desen, gerçek kumaşta</string>
+    <string name="unlock_title">Her desenin şablonu</string>
     <string name="unlock_text">• %1$d desen ve kendi tasarımların için PDF şablon\n• Tek seferlik ödeme, abonelik yok</string>
     <string name="unlock_soon">Hoopsie mağazaya çıkınca satın alabilirsin.</string>
     <string name="unlock_soon_button">Yakında</string>
     <string name="unlock_test">Bu bir deneme sürümü. Ücret alınmaz.</string>
-    <string name="unlock_test_button">Denemek için aç</string>
+    <string name="unlock_test_button">Aç (deneme)</string>
     <string name="save_pdf">PDF kaydet</string>
     <string name="share">Paylaş</string>
     <string name="pdf_saved">PDF kaydedildi.</string>

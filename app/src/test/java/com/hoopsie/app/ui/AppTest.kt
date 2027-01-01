@@ -148,9 +148,9 @@ class AppTest {
         val picture = compose.onNode(isDialog()).captureToImage().asAndroidBitmap()
         File("build/screenshots/landscape-4-unlock.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
         turn(PHONE)
-        compose.onNodeWithText("Unlock for testing").performClick()
+        compose.onNodeWithText("Unlock (test)").performClick()
         waitForText("Save PDF")
-        compose.onAllNodesWithText("Every design, on real fabric").assertCountEquals(0)
+        compose.onAllNodesWithText("Charts for every design").assertCountEquals(0)
         compose.onAllNodesWithContentDescription("Back").onFirst().performClick()
         waitForText("Little star")
     }

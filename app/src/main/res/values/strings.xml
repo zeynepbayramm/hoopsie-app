@@ -65,12 +65,12 @@
     <string name="chart_used">You have used your free PDF. Unlock the charts of every pattern and of your own designs.</string>
     <string name="chart_grid_hidden">The second page is the grid, with a symbol for every thread. You get it with the PDF.</string>
     <string name="unlock">Unlock every PDF</string>
-    <string name="unlock_title">Every design, on real fabric</string>
+    <string name="unlock_title">Charts for every design</string>
     <string name="unlock_text">• PDF charts for all %1$d patterns and your own designs\n• Pay once, no subscription</string>
     <string name="unlock_soon">You can buy this once Hoopsie is in the store.</string>
     <string name="unlock_soon_button">Coming soon</string>
     <string name="unlock_test">This is a test build. Nothing is charged.</string>
-    <string name="unlock_test_button">Unlock for testing</string>
+    <string name="unlock_test_button">Unlock (test)</string>
     <string name="save_pdf">Save PDF</string>
     <string name="share">Share</string>
     <string name="pdf_saved">Your PDF is saved.</string>
