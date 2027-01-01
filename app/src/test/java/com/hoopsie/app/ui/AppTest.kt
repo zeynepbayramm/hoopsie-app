@@ -1,5 +1,6 @@
 package com.hoopsie.app.ui
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.geometry.Offset
@@ -36,6 +37,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** Runs the real app, database included, and plays it like a person would. Pictures land in build/screenshots. */
@@ -93,6 +95,16 @@ class AppTest {
         waitForText("My stitch journal")
         waitForText("My own design")
         shoot("phone-9-journal")
+        compose.onNodeWithText("Stitch it for real").performScrollTo().performClick()
+        waitForText("Your chart for real fabric")
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Page 1 of the chart").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Save PDF").assertIsEnabled()
+        shoot("phone-13-chart")
+        compose.onNodeWithText("Share").performClick()
+        compose.waitUntil(10_000) { shadowOf(compose.activity).peekNextStartedActivity() != null }
+        assertEquals(Intent.ACTION_CHOOSER, shadowOf(compose.activity).nextStartedActivity.action)
+        compose.onAllNodesWithContentDescription("Back").onFirst().performClick()
+        waitForText("My stitch journal")
     }
 
     @Test

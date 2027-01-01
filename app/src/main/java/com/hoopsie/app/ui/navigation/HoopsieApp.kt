@@ -34,6 +34,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.hoopsie.app.R
+import com.hoopsie.app.ui.chart.ChartScreen
 import com.hoopsie.app.ui.components.HoopsieIcons
 import com.hoopsie.app.ui.home.HomeScreen
 import com.hoopsie.app.ui.journal.JournalScreen
@@ -48,7 +49,7 @@ private enum class Tab(val route: Any, @StringRes val label: Int, val icon: Imag
     Journal(JournalRoute, R.string.tab_journal, HoopsieIcons.Journal),
 }
 
-/** Phones get a bottom bar, tablets a rail at the side. The stitching screen hides both. */
+/** Phones get a bottom bar, tablets a rail at the side. The stitching screen and the chart hide both. */
 @Composable
 fun HoopsieApp(navController: NavHostController = rememberNavController()) {
     val entry by navController.currentBackStackEntryAsState()
@@ -87,7 +88,13 @@ private fun HoopsieNavHost(navController: NavHostController, modifier: Modifier)
         }
         composable<JourneyRoute> { JourneyScreen(onStitch = openStitch) }
         composable<PatternsRoute> { PatternsScreen(onStitch = openStitch) }
-        composable<JournalRoute> { JournalScreen(onOpen = { openStitch(StitchRoute(projectId = it)) }) }
+        composable<JournalRoute> {
+            JournalScreen(
+                onOpen = { openStitch(StitchRoute(projectId = it)) },
+                onChart = { navController.navigate(ChartRoute(it)) { launchSingleTop = true } },
+            )
+        }
+        composable<ChartRoute> { ChartScreen(onBack = { navController.popBackStack() }) }
         composable<StitchRoute> {
             StitchScreen(
                 onBack = { navController.popBackStack() },

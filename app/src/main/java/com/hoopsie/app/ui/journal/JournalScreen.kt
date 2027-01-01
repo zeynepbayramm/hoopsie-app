@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -46,13 +47,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun JournalScreen(onOpen: (Long) -> Unit, viewModel: JournalViewModel = hiltViewModel()) {
+fun JournalScreen(onOpen: (Long) -> Unit, onChart: (Long) -> Unit, viewModel: JournalViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    JournalContent(state, onOpen, viewModel::onNote)
+    JournalContent(state, onOpen, onChart, viewModel::onNote)
 }
 
 @Composable
-fun JournalContent(state: JournalUiState, onOpen: (Long) -> Unit, onNote: (Long, String) -> Unit) {
+fun JournalContent(state: JournalUiState, onOpen: (Long) -> Unit, onChart: (Long) -> Unit, onNote: (Long, String) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(220.dp),
         modifier = Modifier.fillMaxSize().gingham(),
@@ -69,12 +70,12 @@ fun JournalContent(state: JournalUiState, onOpen: (Long) -> Unit, onNote: (Long,
                 )
             }
         }
-        items(state.entries, key = { it.project.id }) { Polaroid(it, onOpen, onNote) }
+        items(state.entries, key = { it.project.id }) { Polaroid(it, onOpen, onChart, onNote) }
     }
 }
 
 @Composable
-private fun Polaroid(entry: JournalEntry, onOpen: (Long) -> Unit, onNote: (Long, String) -> Unit) {
+private fun Polaroid(entry: JournalEntry, onOpen: (Long) -> Unit, onChart: (Long) -> Unit, onNote: (Long, String) -> Unit) {
     val project = entry.project
     // The field keeps its own text, so typing never waits for the database.
     var note by rememberSaveable(project.id) { mutableStateOf(project.note) }
@@ -107,6 +108,7 @@ private fun Polaroid(entry: JournalEntry, onOpen: (Long) -> Unit, onNote: (Long,
                     maxLines = 3,
                     colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant),
                 )
+                OutlinedButton(onClick = { onChart(project.id) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.real_fabric)) }
             }
         }
         // A strip of washi tape.
