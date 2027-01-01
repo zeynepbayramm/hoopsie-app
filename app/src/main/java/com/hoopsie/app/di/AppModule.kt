@@ -1,6 +1,7 @@
 package com.hoopsie.app.di
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -11,9 +12,12 @@ import com.hoopsie.app.data.pattern.AssetPatternRepository
 import com.hoopsie.app.data.project.HoopsieDatabase
 import com.hoopsie.app.data.project.ProjectDao
 import com.hoopsie.app.data.project.RoomProjectRepository
+import com.hoopsie.app.data.store.LocalChartStore
+import com.hoopsie.app.domain.ChartStore
 import com.hoopsie.app.domain.GameRepository
 import com.hoopsie.app.domain.PatternRepository
 import com.hoopsie.app.domain.ProjectRepository
+import com.hoopsie.app.domain.model.Sale
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -64,6 +68,10 @@ object AppModule {
 
     @Provides
     fun clock(): Clock = Clock.systemDefaultZone()
+
+    @Provides
+    fun sale(@ApplicationContext context: Context): Sale =
+        if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) Sale.Test else Sale.ComingSoon
 }
 
 @Module
@@ -80,4 +88,8 @@ interface RepositoryModule {
     @Binds
     @Singleton
     fun game(impl: DataStoreGameRepository): GameRepository
+
+    @Binds
+    @Singleton
+    fun charts(impl: LocalChartStore): ChartStore
 }

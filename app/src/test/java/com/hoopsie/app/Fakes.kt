@@ -1,10 +1,12 @@
 package com.hoopsie.app
 
 import com.hoopsie.app.data.pattern.CatalogParser
+import com.hoopsie.app.domain.ChartStore
 import com.hoopsie.app.domain.GameRepository
 import com.hoopsie.app.domain.PatternRepository
 import com.hoopsie.app.domain.ProjectRepository
 import com.hoopsie.app.domain.model.Catalog
+import com.hoopsie.app.domain.model.ChartAccess
 import com.hoopsie.app.domain.model.GameState
 import com.hoopsie.app.domain.model.Pattern
 import com.hoopsie.app.domain.model.Project
@@ -57,4 +59,12 @@ class FakeGameRepository(initial: GameState = GameState()) : GameRepository {
 
     override suspend fun toggleFavourite(patternId: String) =
         state.update { it.copy(favourites = if (patternId in it.favourites) it.favourites - patternId else it.favourites + patternId) }
+}
+
+class FakeChartStore(initial: ChartAccess = ChartAccess()) : ChartStore {
+    override val access = MutableStateFlow(initial)
+
+    override suspend fun useFree(design: String) = access.update { if (it.isFreeLeft) it.copy(freeDesign = design) else it }
+
+    override suspend fun unlock() = access.update { it.copy(unlocked = true) }
 }

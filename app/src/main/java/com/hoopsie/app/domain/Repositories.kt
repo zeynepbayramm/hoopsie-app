@@ -1,6 +1,7 @@
 package com.hoopsie.app.domain
 
 import com.hoopsie.app.domain.model.Catalog
+import com.hoopsie.app.domain.model.ChartAccess
 import com.hoopsie.app.domain.model.GameState
 import com.hoopsie.app.domain.model.Project
 import java.time.LocalDate
@@ -29,4 +30,15 @@ interface GameRepository {
     suspend fun setEverythingOpen(open: Boolean)
     suspend fun markDailyDone(date: LocalDate)
     suspend fun toggleFavourite(patternId: String)
+}
+
+/** Who may save which fabric chart. */
+interface ChartStore {
+    val access: Flow<ChartAccess>
+
+    /** Spends the free chart on this design. Does nothing when it is already spent, or not needed. */
+    suspend fun useFree(design: String)
+
+    /** Opens the charts of every design. */
+    suspend fun unlock()
 }
