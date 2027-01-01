@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cloth_cream">#FFF6F1</color>
+    <color name="burgundy">#9B1230</color>
+
+    <style name="Theme.Hoopsie" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cloth_cream</item>
+    </style>
+</resources>
