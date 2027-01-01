@@ -11,6 +11,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -66,6 +67,11 @@ fun ProjectImage(project: Project, pattern: Pattern, modifier: Modifier = Modifi
         showChart = !project.isFinished && project.task.mode == StitchMode.Classic,
         description = description,
     )
+}
+
+/** The same picture as [ProjectImage], for use outside the screen. */
+fun projectBitmap(project: Project, pattern: Pattern, side: Int): ImageBitmap = StitchPainter.bitmap(side) {
+    project(pattern, project.stitches.associate { it.cell to it.thread }, Cloth[project.cloth], showChart = false, margin = 2f)
 }
 
 /** Cloth with a question mark, for a pattern that is still a surprise. */

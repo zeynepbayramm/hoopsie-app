@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import com.hoopsie.app.domain.model.ThreadColor
 import com.hoopsie.app.ui.theme.Cloth
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.random.Random
@@ -32,8 +33,9 @@ object StitchPainter {
     /** Threads reach a little outside their square, like on real cloth. */
     private const val OVERLAP = 0.12f
 
-    private val crosses = HashMap<ThreadColor, ImageBitmap>()
-    private val cloths = HashMap<Cloth, ImageBitmap>()
+    // Charts are drawn off the main thread, at the same time as the screen.
+    private val crosses = ConcurrentHashMap<ThreadColor, ImageBitmap>()
+    private val cloths = ConcurrentHashMap<Cloth, ImageBitmap>()
 
     fun DrawScope.stitch(thread: ThreadColor, x: Float, y: Float, cell: Float) {
         val image = crosses.getOrPut(thread) { bitmap(CROSS) { cross(Color(thread.argb)) } }
