@@ -13,7 +13,7 @@ Cross stitch, on your phone or tablet. Pick one of 100 patterns or start with a 
 - **Four ways to play:** classic, secret pattern, other half and oops hunt (find the wrongly coloured stitches).
 - **Your own design:** blank cloth, mirror mode and unpicking.
 - **Drafts and journal:** every stitch is saved, finished pieces go to a journal with notes.
-- **Stitch it for real:** turns any finished piece, your own designs too, into a two page PDF for real fabric: a grid with symbols, finished size, cloth to cut, and the matching DMC thread numbers. Save it or share it.
+- **Stitch it for real:** turns any pattern, and your own designs, into a two page PDF for real fabric: a grid with symbols, finished size, cloth to cut, and the matching DMC thread numbers. Save it or share it. The first PDF is free; the rest sit behind a one-time purchase that is prepared but not connected to a store yet. Debug builds unlock it without paying.
 - **Today's pattern:** the same for everyone on the same day, without a server.
 - English and Turkish, phone and tablet layouts. Works offline and collects no data.
 
@@ -36,6 +36,7 @@ A few decisions worth a look:
 - **Stitches are stamped, not drawn.** One cross is about ten lines and a pattern can have thousands, so `StitchPainter` renders each thread colour into a bitmap once. Only the visible part of the cloth is drawn.
 - **Saving outlives the screen.** The last save runs in an application scope behind a mutex, so going back quickly never loses a stitch and saves never overtake each other.
 - **One drawing for screen and paper.** `ChartSheets` draws the chart on any canvas, so the preview is exactly what the PDF shows. It is saved through Android's file picker and shared with a `FileProvider`, so the app asks for no storage permission.
+- **Buying is an interface.** `ChartStore` says which charts may be saved. Today it is a local version that knows about the free chart, and Google Play Billing can replace it without touching a screen. A failed save never spends the free chart.
 - **An untouched cloth is not a draft.** A project is written on its first stitch and removed again if everything is undone.
 
 ## Run it
